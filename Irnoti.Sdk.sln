@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FFEFFB4B-3BA4-4198-9AD9-B3738BD72687}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Irnoti.Sdk", "src\Irnoti.Sdk\Irnoti.Sdk.csproj", "{180525D1-FA84-43F8-A4EE-F9188EC81D4F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{70C3764C-C8AC-429A-A868-BB1AD0C7D16B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Irnoti.Sdk.Tests", "tests\Irnoti.Sdk.Tests\Irnoti.Sdk.Tests.csproj", "{9631AA5D-22D1-47F3-888C-7D6120CC713A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{180525D1-FA84-43F8-A4EE-F9188EC81D4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{180525D1-FA84-43F8-A4EE-F9188EC81D4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{180525D1-FA84-43F8-A4EE-F9188EC81D4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{180525D1-FA84-43F8-A4EE-F9188EC81D4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9631AA5D-22D1-47F3-888C-7D6120CC713A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9631AA5D-22D1-47F3-888C-7D6120CC713A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9631AA5D-22D1-47F3-888C-7D6120CC713A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9631AA5D-22D1-47F3-888C-7D6120CC713A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{180525D1-FA84-43F8-A4EE-F9188EC81D4F} = {FFEFFB4B-3BA4-4198-9AD9-B3738BD72687}
+		{9631AA5D-22D1-47F3-888C-7D6120CC713A} = {70C3764C-C8AC-429A-A868-BB1AD0C7D16B}
+	EndGlobalSection
+EndGlobal
