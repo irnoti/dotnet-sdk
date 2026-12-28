@@ -54,17 +54,17 @@ public sealed class SmsResource
     public async Task<JsonNode?> ScheduledAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/sms/scheduled", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>لغو دستهٔ زمان‌بندی‌شده</summary>
-    /// <remarks><c>POST /sms/batches/{id}/cancel</c> · scope <c>sms.send</c><br/>پیام‌های ارسال‌نشدهٔ یک دسته را لغو و هزینهٔ آن‌ها را برمی‌گرداند.</remarks>
+    /// <summary>لغو دسته زمان‌بندی‌شده</summary>
+    /// <remarks><c>POST /sms/batches/{id}/cancel</c> · scope <c>sms.send</c><br/>پیام‌های ارسال‌نشده یک دسته را لغو و هزینه آن‌ها را برمی‌گرداند.</remarks>
     public async Task<JsonNode?> CancelBatchAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/sms/batches/{id}/cancel", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>توقف ارسال تدریجی</summary>
-    /// <remarks><c>POST /sms/batches/{id}/pause</c> · scope <c>sms.send</c><br/>آزادسازی نوبت‌های بعدی یک دستهٔ تدریجی را متوقف می‌کند.</remarks>
+    /// <remarks><c>POST /sms/batches/{id}/pause</c> · scope <c>sms.send</c><br/>آزادسازی نوبت‌های بعدی یک دسته تدریجی را متوقف می‌کند.</remarks>
     public async Task<JsonNode?> BatchPauseAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/sms/batches/{id}/pause", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ادامهٔ ارسال تدریجی</summary>
+    /// <summary>ادامه ارسال تدریجی</summary>
     /// <remarks><c>POST /sms/batches/{id}/resume</c> · scope <c>sms.send</c><br/>ارسال تدریجیِ متوقف‌شده را از سر می‌گیرد.</remarks>
     public async Task<JsonNode?> BatchResumeAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/sms/batches/{id}/resume", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -137,8 +137,8 @@ public sealed class PhonebookResource
     public async Task<JsonNode?> RemoveGroupMembersAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/phonebook/groups/{id}/members/remove", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>همهٔ مخاطبان</summary>
-    /// <remarks><c>GET /phonebook/contacts</c> · scope <c>phonebook.read</c><br/>همهٔ افراد دفترچه (پیامک، ایمیل، دستگاه‌های اپ، فرم‌ها).<br/>Args (anonymous object, dictionary or JsonObject; * = required): q, groupless, page, pageSize, take, after</remarks>
+    /// <summary>همه مخاطبان</summary>
+    /// <remarks><c>GET /phonebook/contacts</c> · scope <c>phonebook.read</c><br/>همه افراد دفترچه (پیامک، ایمیل، دستگاه‌های اپ، فرم‌ها).<br/>Args (anonymous object, dictionary or JsonObject; * = required): q, groupless, page, pageSize, take, after</remarks>
     public async Task<JsonNode?> ListContactsAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/phonebook/contacts", new[] { "q", "groupless", "page", "pageSize", "take", "after" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -148,7 +148,7 @@ public sealed class PhonebookResource
         => (await _t.CallAsync(new Op("POST", "/phonebook/contacts", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>حذف گروهی مخاطبان</summary>
-    /// <remarks><c>POST /phonebook/contacts/delete</c> · scope <c>phonebook.write</c><br/>چند مخاطب را از همهٔ گروه‌ها، ایمیل و دستگاه‌ها حذف می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): contactIds*</remarks>
+    /// <remarks><c>POST /phonebook/contacts/delete</c> · scope <c>phonebook.write</c><br/>چند مخاطب را از همه گروه‌ها، ایمیل و دستگاه‌ها حذف می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): contactIds*</remarks>
     public async Task<JsonNode?> DeleteContactsAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/phonebook/contacts/delete", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -175,7 +175,7 @@ public sealed class BrokerResource
     public async Task<JsonNode?> ListAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/broker/bots", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>مشاهدهٔ یک ربات</summary>
+    /// <summary>مشاهده یک ربات</summary>
     /// <remarks><c>GET /broker/bots/{id}</c> · scope <c>broker.read</c><br/>جزئیات یک ربات شامل لینک و آدرس وب‌هوک ثبت‌شده.</remarks>
     public async Task<JsonNode?> GetAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/broker/bots/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -231,7 +231,7 @@ public sealed class BrokerResource
         => (await _t.CallAsync(new Op("DELETE", "/broker/bots/{id}/webhook", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>انتقال ربات به پروژه</summary>
-    /// <remarks><c>POST /broker/bots/{id}/move</c> · scope <c>broker.write</c><br/>ربات را به یک پروژهٔ سازمانی منتقل می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId*</remarks>
+    /// <remarks><c>POST /broker/bots/{id}/move</c> · scope <c>broker.write</c><br/>ربات را به یک پروژه سازمانی منتقل می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId*</remarks>
     public async Task<JsonNode?> MoveAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/broker/bots/{id}/move", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -249,7 +249,7 @@ public sealed class WalletResource
         => (await _t.CallAsync(new Op("GET", "/wallet", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>تراکنش‌های کیف پول</summary>
-    /// <remarks><c>GET /wallet/transactions</c> · scope <c>wallet.read</c><br/>تاریخچهٔ تراکنش‌های مالی (شارژ، کسر، بازگشت).<br/>Args (anonymous object, dictionary or JsonObject; * = required): page, pageSize</remarks>
+    /// <remarks><c>GET /wallet/transactions</c> · scope <c>wallet.read</c><br/>تاریخچه تراکنش‌های مالی (شارژ، کسر، بازگشت).<br/>Args (anonymous object, dictionary or JsonObject; * = required): page, pageSize</remarks>
     public async Task<JsonNode?> TransactionsAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/wallet/transactions", new[] { "page", "pageSize" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -277,7 +277,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("GET", "/email/outbound", new[] { "status", "source", "q", "before", "limit" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>لغو ایمیل زمان‌بندی‌شده</summary>
-    /// <remarks><c>POST /email/outbound/{id}/cancel</c> · scope <c>email.send</c><br/>نامهٔ زمان‌بندی‌شدهٔ هنوز ارسال‌نشده را لغو و هزینه را برمی‌گرداند.</remarks>
+    /// <remarks><c>POST /email/outbound/{id}/cancel</c> · scope <c>email.send</c><br/>نامه زمان‌بندی‌شده هنوز ارسال‌نشده را لغو و هزینه را برمی‌گرداند.</remarks>
     public async Task<JsonNode?> CancelAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/email/outbound/{id}/cancel", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -322,7 +322,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("POST", "/email/domains/{id}/check", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>ساخت صندوق سازمانی</summary>
-    /// <remarks><c>POST /email/mailboxes</c> · scope <c>email.manage</c><br/>برای دامنهٔ خود صندوق (و زیرمجموعه) بسازید.<br/>Args (anonymous object, dictionary or JsonObject; * = required): domainId*, local*, displayName, password, quotaMb, parentId</remarks>
+    /// <remarks><c>POST /email/mailboxes</c> · scope <c>email.manage</c><br/>برای دامنه خود صندوق (و زیرمجموعه) بسازید.<br/>Args (anonymous object, dictionary or JsonObject; * = required): domainId*, local*, displayName, password, quotaMb, parentId</remarks>
     public async Task<JsonNode?> CreateMailboxAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/email/mailboxes", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -337,7 +337,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("POST", "/email/suppressions", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>وضعیت اشتراک و مصرف ایمیل</summary>
-    /// <remarks><c>GET /email/me</c> · scope <c>email.read</c><br/>اشتراک فعال، سقف‌ها، سهمیهٔ ماهانه، بستهٔ ارسال و موجودی کیف پول برای ایمیل.</remarks>
+    /// <remarks><c>GET /email/me</c> · scope <c>email.read</c><br/>اشتراک فعال، سقف‌ها، سهمیه ماهانه، بسته ارسال و موجودی کیف پول برای ایمیل.</remarks>
     public async Task<JsonNode?> MeAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/me", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -357,12 +357,12 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("GET", "/email/outbound.csv", new[] { "status", "from", "to" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>تعداد خوانده‌نشده‌ها</summary>
-    /// <remarks><c>GET /email/counts</c> · scope <c>email.read</c><br/>تعداد نامهٔ خوانده‌نشده به تفکیک پوشه و دسته، به‌همراه ستاره‌دارها و پیش‌نویس‌ها.<br/>Args (anonymous object, dictionary or JsonObject; * = required): mailboxId</remarks>
+    /// <remarks><c>GET /email/counts</c> · scope <c>email.read</c><br/>تعداد نامه خوانده‌نشده به تفکیک پوشه و دسته، به‌همراه ستاره‌دارها و پیش‌نویس‌ها.<br/>Args (anonymous object, dictionary or JsonObject; * = required): mailboxId</remarks>
     public async Task<JsonNode?> CountsAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/counts", new[] { "mailboxId" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>رشتهٔ گفتگو</summary>
-    /// <remarks><c>GET /email/threads/{threadId}</c> · scope <c>email.read</c><br/>همهٔ نامه‌های یک گفتگو به ترتیب زمان.</remarks>
+    /// <summary>رشته گفتگو</summary>
+    /// <remarks><c>GET /email/threads/{threadId}</c> · scope <c>email.read</c><br/>همه نامه‌های یک گفتگو به ترتیب زمان.</remarks>
     public async Task<JsonNode?> ThreadAsync(string threadId, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/threads/{threadId}", Array.Empty<string>()), new[] { threadId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -376,13 +376,13 @@ public sealed class EmailResource
     public async Task<JsonNode?> CheckSenderAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/email/messages/{id}/check-sender", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ذخیرهٔ پیش‌نویس</summary>
+    /// <summary>ذخیره پیش‌نویس</summary>
     /// <remarks><c>POST /email/drafts</c> · scope <c>email.manage</c><br/>پیش‌نویس جدید می‌سازد یا با `id` پیش‌نویس موجود را ویرایش می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): id, mailboxId*, to, cc, bcc, subject, text, html</remarks>
     public async Task<JsonNode?> SaveDraftAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/email/drafts", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>خالی‌کردن سطل زباله یا هرزنامه</summary>
-    /// <remarks><c>POST /email/messages/empty</c> · scope <c>email.manage</c><br/>همهٔ نامه‌های پوشهٔ `trash` یا `spam` را برای همیشه حذف می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): folder*, mailboxId</remarks>
+    /// <remarks><c>POST /email/messages/empty</c> · scope <c>email.manage</c><br/>همه نامه‌های پوشه `trash` یا `spam` را برای همیشه حذف می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): folder*, mailboxId</remarks>
     public async Task<JsonNode?> EmptyFolderAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/email/messages/empty", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -392,7 +392,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("POST", "/email/sync", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>فهرست صندوق‌ها</summary>
-    /// <remarks><c>GET /email/mailboxes</c> · scope <c>email.read</c><br/>صندوق‌های سازمانی و حساب‌های شخصی متصل‌شدهٔ شما، و صندوق‌هایی که به شما تخصیص داده شده است.</remarks>
+    /// <remarks><c>GET /email/mailboxes</c> · scope <c>email.read</c><br/>صندوق‌های سازمانی و حساب‌های شخصی متصل‌شده شما، و صندوق‌هایی که به شما تخصیص داده شده است.</remarks>
     public async Task<JsonNode?> ListMailboxesAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/mailboxes", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -402,7 +402,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("GET", "/email/mailboxes/{id}/settings", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>ویرایش صندوق</summary>
-    /// <remarks><c>PATCH /email/mailboxes/{id}</c> · scope <c>email.manage</c><br/>نام نمایشی، امضا، پاسخ خودکار، تخصیص به همکار و سهمیهٔ فضا را تغییر می‌دهد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): displayName, signature, autoReply, assigneeUserId, quotaMb, portalEnabled</remarks>
+    /// <remarks><c>PATCH /email/mailboxes/{id}</c> · scope <c>email.manage</c><br/>نام نمایشی، امضا، پاسخ خودکار، تخصیص به همکار و سهمیه فضا را تغییر می‌دهد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): displayName, signature, autoReply, assigneeUserId, quotaMb, portalEnabled</remarks>
     public async Task<JsonNode?> UpdateMailboxAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PATCH", "/email/mailboxes/{id}", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -412,7 +412,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("POST", "/email/mailboxes/{id}/password", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>حذف صندوق</summary>
-    /// <remarks><c>DELETE /email/mailboxes/{id}</c> · scope <c>email.manage</c><br/>صندوق و همهٔ نامه‌های آن را حذف می‌کند.</remarks>
+    /// <remarks><c>DELETE /email/mailboxes/{id}</c> · scope <c>email.manage</c><br/>صندوق و همه نامه‌های آن را حذف می‌کند.</remarks>
     public async Task<JsonNode?> DeleteMailboxAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("DELETE", "/email/mailboxes/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -422,12 +422,12 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("GET", "/email/domains/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>تنظیم Catch-all</summary>
-    /// <remarks><c>PUT /email/domains/{id}/catch-all</c> · scope <c>email.manage</c><br/>نامهٔ ارسال‌شده به هر نشانی ناموجود دامنه را به یک صندوق می‌رساند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): address*</remarks>
+    /// <remarks><c>PUT /email/domains/{id}/catch-all</c> · scope <c>email.manage</c><br/>نامه ارسال‌شده به هر نشانی ناموجود دامنه را به یک صندوق می‌رساند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): address*</remarks>
     public async Task<JsonNode?> SetCatchAllAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PUT", "/email/domains/{id}/catch-all", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>حذف دامنه</summary>
-    /// <remarks><c>DELETE /email/domains/{id}</c> · scope <c>email.manage</c><br/>دامنه با همهٔ صندوق‌ها، نام‌های مستعار و نامه‌هایش حذف می‌شود.</remarks>
+    /// <remarks><c>DELETE /email/domains/{id}</c> · scope <c>email.manage</c><br/>دامنه با همه صندوق‌ها، نام‌های مستعار و نامه‌هایش حذف می‌شود.</remarks>
     public async Task<JsonNode?> DeleteDomainAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("DELETE", "/email/domains/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -472,7 +472,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("DELETE", "/email/contacts/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>خروجی CSV مخاطبین</summary>
-    /// <remarks><c>GET /email/contacts.csv</c> · scope <c>email.read</c><br/>همهٔ مخاطبین به‌صورت فایل CSV.</remarks>
+    /// <remarks><c>GET /email/contacts.csv</c> · scope <c>email.read</c><br/>همه مخاطبین به‌صورت فایل CSV.</remarks>
     public async Task<JsonNode?> ContactsCsvAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/contacts.csv", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -502,12 +502,12 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("PATCH", "/email/labels/{id}", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>حذف برچسب</summary>
-    /// <remarks><c>DELETE /email/labels/{id}</c> · scope <c>email.manage</c><br/>برچسب را از همهٔ نامه‌ها برمی‌دارد.</remarks>
+    /// <remarks><c>DELETE /email/labels/{id}</c> · scope <c>email.manage</c><br/>برچسب را از همه نامه‌ها برمی‌دارد.</remarks>
     public async Task<JsonNode?> DeleteLabelAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("DELETE", "/email/labels/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>فهرست قوانین</summary>
-    /// <remarks><c>GET /email/rules</c> · scope <c>email.read</c><br/>قوانین خودکار پردازش نامهٔ ورودی.</remarks>
+    /// <remarks><c>GET /email/rules</c> · scope <c>email.read</c><br/>قوانین خودکار پردازش نامه ورودی.</remarks>
     public async Task<JsonNode?> ListRulesAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/rules", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -527,7 +527,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("DELETE", "/email/rules/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>فهرست قالب‌ها</summary>
-    /// <remarks><c>GET /email/templates</c> · scope <c>email.read</c><br/>قالب‌های ذخیره‌شدهٔ ارسال.</remarks>
+    /// <remarks><c>GET /email/templates</c> · scope <c>email.read</c><br/>قالب‌های ذخیره‌شده ارسال.</remarks>
     public async Task<JsonNode?> ListTemplatesAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/templates", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -582,7 +582,7 @@ public sealed class EmailResource
         => (await _t.CallAsync(new Op("DELETE", "/email/otp-relays/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>آیکن فرستنده</summary>
-    /// <remarks><c>GET /email/sender-icon/{domain}</c> · scope <c>email.read</c><br/>تصویر نمادِ دامنهٔ فرستنده برای نمایش در صندوق.</remarks>
+    /// <remarks><c>GET /email/sender-icon/{domain}</c> · scope <c>email.read</c><br/>تصویر نمادِ دامنه فرستنده برای نمایش در صندوق.</remarks>
     public async Task<JsonNode?> SenderIconAsync(string domain, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/email/sender-icon/{domain}", Array.Empty<string>()), new[] { domain }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -600,12 +600,12 @@ public sealed class TtsResource
         => (await _t.CallAsync(new Op("GET", "/tts/say", new[] { "text", "voice", "format", "key" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).Body;
 
     /// <summary>تبدیل متن به گفتار (POST)</summary>
-    /// <remarks><c>POST /tts/say</c> · scope <c>tts.say</c> · sandbox OK<br/>همان عملیات GET با بدنهٔ JSON؛ برای متن‌های بلند یا وقتی نمی‌خواهید متن در آدرس بیاید.<br/>Args (anonymous object, dictionary or JsonObject; * = required): text*, voice, format</remarks>
+    /// <remarks><c>POST /tts/say</c> · scope <c>tts.say</c> · sandbox OK<br/>همان عملیات GET با بدنه JSON؛ برای متن‌های بلند یا وقتی نمی‌خواهید متن در آدرس بیاید.<br/>Args (anonymous object, dictionary or JsonObject; * = required): text*, voice, format</remarks>
     public async Task<byte[]> SayPostAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/tts/say", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).Body;
 
-    /// <summary>صداها، قالب‌ها و تعرفهٔ TTS</summary>
-    /// <remarks><c>GET /public/tts/info</c><br/>فهرست صداها و قالب‌های در دسترس، سقف‌ها و تعرفهٔ پایه؛ بدون کلید.</remarks>
+    /// <summary>صداها، قالب‌ها و تعرفه TTS</summary>
+    /// <remarks><c>GET /public/tts/info</c><br/>فهرست صداها و قالب‌های در دسترس، سقف‌ها و تعرفه پایه؛ بدون کلید.</remarks>
     public async Task<JsonNode?> InfoAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/public/tts/info", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -628,7 +628,7 @@ public sealed class AiResource
         => (await _t.CallAsync(new Op("GET", "/ai/balance", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>گفتگو با مدل (Chat Completions)</summary>
-    /// <remarks><c>POST /ai/chat/completions</c> · scope <c>ai.chat</c><br/>درخواست چت سازگار با OpenAI، با پاسخ عادی یا جریانی (SSE).<br/>Args (anonymous object, dictionary or JsonObject; * = required): model*, messages*, max_tokens, temperature, top_p, stop, stream</remarks>
+    /// <remarks><c>POST /ai/chat/completions</c> · scope <c>ai.chat</c><br/>درخواست چت سازگار با OpenAI، با پاسخ عادی یا جریانی (SSE).<br/>Args (anonymous object, dictionary or JsonObject; * = required): model, messages*, max_tokens, temperature, top_p, stop, stream</remarks>
     public async Task<JsonNode?> ChatAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/ai/chat/completions", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -653,7 +653,7 @@ public sealed class AiResource
         => (await _t.CallAsync(new Op("POST", "/ai/audio/transcriptions", Array.Empty<string>()), Array.Empty<string>(), args, new (string, FileUpload)[] { ("file", file) }, cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>تصمیم‌گیری (پرسش نوع‌دار)</summary>
-    /// <remarks><c>POST /ai/decisions</c> · scope <c>ai.decide</c><br/>به چند پرسش دربارهٔ یک `state` با احتمال جواب می‌دهد؛ بدون متن تولیدی.<br/>Args (anonymous object, dictionary or JsonObject; * = required): state*, questions*, model</remarks>
+    /// <remarks><c>POST /ai/decisions</c> · scope <c>ai.decide</c><br/>به چند پرسش درباره یک `state` با احتمال جواب می‌دهد؛ بدون متن تولیدی.<br/>Args (anonymous object, dictionary or JsonObject; * = required): state*, questions*, model</remarks>
     public async Task<JsonNode?> DecisionsAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/ai/decisions", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -743,8 +743,8 @@ public sealed class VerifyResource
     public async Task<JsonNode?> StatsAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/verify/stats", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>اطلاعات صفحهٔ تأیید</summary>
-    /// <remarks><c>GET /verify/{token}</c><br/>اطلاعات نمایشی یک نشست تأیید برای صفحهٔ عمومی (بدون کلید).</remarks>
+    /// <summary>اطلاعات صفحه تأیید</summary>
+    /// <remarks><c>GET /verify/{token}</c><br/>اطلاعات نمایشی یک نشست تأیید برای صفحه عمومی (بدون کلید).</remarks>
     public async Task<JsonNode?> PublicInfoAsync(string token, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/verify/{token}", Array.Empty<string>()), new[] { token }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -753,7 +753,7 @@ public sealed class VerifyResource
     public async Task<JsonNode?> PublicConfirmAsync(string token, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/verify/{token}/confirm", Array.Empty<string>()), new[] { token }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ارسال دوبارهٔ کد</summary>
+    /// <summary>ارسال دوباره کد</summary>
     /// <remarks><c>POST /verify/{token}/resend</c><br/>کد را دوباره می‌فرستد.</remarks>
     public async Task<JsonNode?> PublicResendAsync(string token, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/verify/{token}/resend", Array.Empty<string>()), new[] { token }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -771,7 +771,7 @@ public sealed class ServicesResource
     public async Task<JsonNode?> AvailabilityAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/services/availability", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>تعرفهٔ سرویس‌ها</summary>
+    /// <summary>تعرفه سرویس‌ها</summary>
     /// <remarks><c>GET /services/prices</c> · scope <c>sms.read</c><br/>قیمت واحد هر محصول برای گروه کاربری شما.</remarks>
     public async Task<JsonNode?> PricesAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/services/prices", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -782,7 +782,7 @@ public sealed class ServicesResource
         => (await _t.CallAsync(new Op("GET", "/services/international/rates", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>پیام‌های صوتی آماده</summary>
-    /// <remarks><c>GET /services/voicefile/files</c> · scope <c>sms.read</c><br/>فهرست پیام‌های صوتی آمادهٔ قابل پخش با `fileId` و عنوان.</remarks>
+    /// <remarks><c>GET /services/voicefile/files</c> · scope <c>sms.read</c><br/>فهرست پیام‌های صوتی آماده قابل پخش با `fileId` و عنوان.</remarks>
     public async Task<JsonNode?> VoicefilesAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/services/voicefile/files", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -839,7 +839,7 @@ public sealed class VoipResource
 
     internal VoipResource(Transport t) => _t = t;
 
-    /// <summary>تعرفهٔ تماس</summary>
+    /// <summary>تعرفه تماس</summary>
     /// <remarks><c>GET /voip/price</c> · scope <c>sms.read</c><br/>قیمت هر دقیقه تماس برای شما.</remarks>
     public async Task<JsonNode?> PriceAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/price", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -849,7 +849,7 @@ public sealed class VoipResource
     public async Task<JsonNode?> CallAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/calls", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>تاریخچهٔ تماس‌ها</summary>
+    /// <summary>تاریخچه تماس‌ها</summary>
     /// <remarks><c>GET /voip/calls</c> · scope <c>sms.read</c><br/>تماس‌های ثبت‌شده، با فیلتر پروژه.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId</remarks>
     public async Task<JsonNode?> CallsAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/calls", new[] { "projectId" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -882,7 +882,7 @@ public sealed class LinkTrackerResource
     public async Task<JsonNode?> HoldoutsAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/link-tracker/holdouts", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>تعیین فوری برندهٔ آزمون</summary>
+    /// <summary>تعیین فوری برنده آزمون</summary>
     /// <remarks><c>POST /link-tracker/holdouts/{id}/send-now</c> · scope <c>sms.send</c><br/>برنده را همین حالا انتخاب و برای مخاطبان نگه‌داشته‌شده ارسال می‌کند.</remarks>
     public async Task<JsonNode?> HoldoutNowAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/link-tracker/holdouts/{id}/send-now", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -906,7 +906,7 @@ public sealed class NumberBanksResource
     internal NumberBanksResource(Transport t) => _t = t;
 
     /// <summary>فهرست بانک‌های شماره</summary>
-    /// <remarks><c>GET /number-banks</c> · scope <c>sms.read</c><br/>بانک‌های شمارهٔ در دسترس برای ارسال هدفمند به مخاطبان خارج از دفترچهٔ شما.</remarks>
+    /// <remarks><c>GET /number-banks</c> · scope <c>sms.read</c><br/>بانک‌های شماره در دسترس برای ارسال هدفمند به مخاطبان خارج از دفترچه شما.</remarks>
     public async Task<JsonNode?> ListAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/number-banks", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -915,13 +915,13 @@ public sealed class NumberBanksResource
     public async Task<JsonNode?> FacetsAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/number-banks/{id}/facets", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>برآورد هزینهٔ ارسال از بانک</summary>
-    /// <remarks><c>POST /number-banks/quote</c> · scope <c>sms.read</c><br/>هزینهٔ ارسال به `count` شمارهٔ فیلترشده را بدون ارسال محاسبه می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): bankId*, count*, filters, lineId, text*</remarks>
+    /// <summary>برآورد هزینه ارسال از بانک</summary>
+    /// <remarks><c>POST /number-banks/quote</c> · scope <c>sms.read</c><br/>هزینه ارسال به `count` شماره فیلترشده را بدون ارسال محاسبه می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): bankId*, count*, filters, lineId, text*</remarks>
     public async Task<JsonNode?> QuoteAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/number-banks/quote", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>ارسال به شماره‌های بانک</summary>
-    /// <remarks><c>POST /number-banks/send</c> · scope <c>sms.send</c><br/>پیام را برای `count` شمارهٔ فیلترشده از بانک می‌فرستد؛ کارمزد بانک و هزینهٔ پیامک با هم کسر می‌شود.<br/>Args (anonymous object, dictionary or JsonObject; * = required): bankId*, count*, filters, lineId, text*, idempotencyKey</remarks>
+    /// <remarks><c>POST /number-banks/send</c> · scope <c>sms.send</c><br/>پیام را برای `count` شماره فیلترشده از بانک می‌فرستد؛ کارمزد بانک و هزینه پیامک با هم کسر می‌شود.<br/>Args (anonymous object, dictionary or JsonObject; * = required): bankId*, count*, filters, lineId, text*, idempotencyKey</remarks>
     public async Task<JsonNode?> SendAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/number-banks/send", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -934,27 +934,27 @@ public sealed class ProjectSmsResource
     internal ProjectSmsResource(Transport t) => _t = t;
 
     /// <summary>ارسال پیامک پروژه</summary>
-    /// <remarks><c>POST /project-sms/send</c> · scope <c>project.sms.send</c><br/>ارسال از بستهٔ پیامک پروژه (نه کیف پول شخصی).<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, lineId, to*, text*, idempotencyKey</remarks>
+    /// <remarks><c>POST /project-sms/send</c> · scope <c>project.sms.send</c><br/>ارسال از بسته پیامک پروژه (نه کیف پول شخصی).<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, lineId, to*, text*, idempotencyKey</remarks>
     public async Task<JsonNode?> SendAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/project-sms/send", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>ارسال پترن پروژه</summary>
-    /// <remarks><c>POST /project-sms/pattern</c> · scope <c>project.sms.send</c><br/>ارسال پیام الگو‌محور (مثل OTP) از بستهٔ پروژه.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, code*, to*, params, idempotencyKey</remarks>
+    /// <remarks><c>POST /project-sms/pattern</c> · scope <c>project.sms.send</c><br/>ارسال پیام الگو‌محور (مثل OTP) از بسته پروژه.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, code*, to*, params, idempotencyKey</remarks>
     public async Task<JsonNode?> PatternAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/project-sms/pattern", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>برآورد هزینهٔ پیامک پروژه</summary>
+    /// <summary>برآورد هزینه پیامک پروژه</summary>
     /// <remarks><c>POST /project-sms/quote</c> · scope <c>project.sms.read</c><br/>هزینه و تعداد بخش‌ها را بدون ارسال حساب می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, lineId, to*, text*</remarks>
     public async Task<JsonNode?> QuoteAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/project-sms/quote", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>پیام‌های پروژه</summary>
-    /// <remarks><c>GET /project-sms/messages</c> · scope <c>project.sms.read</c><br/>تاریخچهٔ پیامک‌های ارسالی پروژه، جدیدترین اول.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, take, before</remarks>
+    /// <remarks><c>GET /project-sms/messages</c> · scope <c>project.sms.read</c><br/>تاریخچه پیامک‌های ارسالی پروژه، جدیدترین اول.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId, take, before</remarks>
     public async Task<JsonNode?> MessagesAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/project-sms/messages", new[] { "projectId", "take", "before" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>مصرف بستهٔ پروژه</summary>
-    /// <remarks><c>GET /project-sms/usage</c> · scope <c>project.sms.read</c><br/>باقی‌ماندهٔ بسته و مصرف پروژه.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId</remarks>
+    /// <summary>مصرف بسته پروژه</summary>
+    /// <remarks><c>GET /project-sms/usage</c> · scope <c>project.sms.read</c><br/>باقی‌مانده بسته و مصرف پروژه.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId</remarks>
     public async Task<JsonNode?> UsageAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/project-sms/usage", new[] { "projectId" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -992,7 +992,7 @@ public sealed class BotsResource
         => (await _t.CallAsync(new Op("GET", "/botbuilder/bots/{id}/subscribers", new[] { "take", "before" }), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>پیام‌های ارسالی ربات</summary>
-    /// <remarks><c>GET /botbuilder/bots/{id}/messages</c> · scope <c>bot.read</c><br/>تاریخچهٔ پیام‌هایی که ربات فرستاده.<br/>Args (anonymous object, dictionary or JsonObject; * = required): take, before</remarks>
+    /// <remarks><c>GET /botbuilder/bots/{id}/messages</c> · scope <c>bot.read</c><br/>تاریخچه پیام‌هایی که ربات فرستاده.<br/>Args (anonymous object, dictionary or JsonObject; * = required): take, before</remarks>
     public async Task<JsonNode?> MessagesAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/botbuilder/bots/{id}/messages", new[] { "take", "before" }), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1049,7 +1049,7 @@ public sealed class PushResource
     public async Task<JsonNode?> UpdateAppAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PATCH", "/sdk-apps/{id}", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>جایگزینی اعتبارنامهٔ Firebase</summary>
+    /// <summary>جایگزینی اعتبارنامه Firebase</summary>
     /// <remarks><c>PUT /sdk-apps/{id}/credential</c> · scope <c>broker.write</c><br/>حساب سرویس Firebase را عوض می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): serviceAccount*</remarks>
     public async Task<JsonNode?> AppCredentialAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PUT", "/sdk-apps/{id}/credential", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -1060,7 +1060,7 @@ public sealed class PushResource
         => (await _t.CallAsync(new Op("POST", "/sdk-apps/{id}/rotate-key", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>انتقال اپ به پروژه</summary>
-    /// <remarks><c>POST /sdk-apps/{id}/move</c> · scope <c>broker.write</c><br/>اپ را به یک پروژهٔ سازمانی می‌برد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId*</remarks>
+    /// <remarks><c>POST /sdk-apps/{id}/move</c> · scope <c>broker.write</c><br/>اپ را به یک پروژه سازمانی می‌برد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): projectId*</remarks>
     public async Task<JsonNode?> MoveAppAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/sdk-apps/{id}/move", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1085,7 +1085,7 @@ public sealed class PushResource
         => (await _t.CallAsync(new Op("DELETE", "/sdk-apps/{id}/devices/{deviceId}", Array.Empty<string>()), new[] { id, deviceId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>جست‌وجوی مخاطب برای اتصال</summary>
-    /// <remarks><c>GET /sdk-apps/{id}/contacts</c> · scope <c>broker.write</c><br/>مخاطبان دفترچهٔ مالک را بر اساس موبایل/ایمیل/نام می‌یابد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): q</remarks>
+    /// <remarks><c>GET /sdk-apps/{id}/contacts</c> · scope <c>broker.write</c><br/>مخاطبان دفترچه مالک را بر اساس موبایل/ایمیل/نام می‌یابد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): q</remarks>
     public async Task<JsonNode?> ContactLookupAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/sdk-apps/{id}/contacts", new[] { "q" }), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1100,7 +1100,7 @@ public sealed class PushResource
         => (await _t.CallAsync(new Op("DELETE", "/sdk-apps/{id}/devices/{deviceId}/contact", Array.Empty<string>()), new[] { id, deviceId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>ارسال پوش</summary>
-    /// <remarks><c>POST /sdk-apps/{id}/send</c> · scope <c>broker.write</c><br/>پوش را به همهٔ دستگاه‌ها، یک موضوع، شناسه‌ها، موبایل‌ها، گروه دفترچه یا یک بخش‌بندی می‌فرستد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): message*, target*, sendAt, sendLocal, quietHours, variants, smsFallback</remarks>
+    /// <remarks><c>POST /sdk-apps/{id}/send</c> · scope <c>broker.write</c><br/>پوش را به همه دستگاه‌ها، یک موضوع، شناسه‌ها، موبایل‌ها، گروه دفترچه یا یک بخش‌بندی می‌فرستد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): message*, target*, sendAt, sendLocal, quietHours, variants, smsFallback</remarks>
     public async Task<JsonNode?> SendAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/sdk-apps/{id}/send", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1110,22 +1110,22 @@ public sealed class PushResource
         => (await _t.CallAsync(new Op("POST", "/sdk-apps/{id}/messages/{messageId}/cancel", Array.Empty<string>()), new[] { id, messageId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>پوش‌های ارسالی</summary>
-    /// <remarks><c>GET /sdk-apps/{id}/messages</c> · scope <c>broker.read</c><br/>تاریخچهٔ پوش‌ها با وضعیت و شمارنده‌ها.<br/>Args (anonymous object, dictionary or JsonObject; * = required): page, pageSize</remarks>
+    /// <remarks><c>GET /sdk-apps/{id}/messages</c> · scope <c>broker.read</c><br/>تاریخچه پوش‌ها با وضعیت و شمارنده‌ها.<br/>Args (anonymous object, dictionary or JsonObject; * = required): page, pageSize</remarks>
     public async Task<JsonNode?> ListMessagesAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/sdk-apps/{id}/messages", new[] { "page", "pageSize" }), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>آمار یک پوش</summary>
-    /// <remarks><c>GET /sdk-apps/{id}/messages/{messageId}/stats</c> · scope <c>broker.read</c><br/>تحویل، باز شدن و کلیک و ریز هر نسخهٔ A/B.</remarks>
+    /// <remarks><c>GET /sdk-apps/{id}/messages/{messageId}/stats</c> · scope <c>broker.read</c><br/>تحویل، باز شدن و کلیک و ریز هر نسخه A/B.</remarks>
     public async Task<JsonNode?> MessageStatsAsync(string id, string messageId, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/sdk-apps/{id}/messages/{messageId}/stats", Array.Empty<string>()), new[] { id, messageId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>خروجی CSV پوش‌ها</summary>
-    /// <remarks><c>GET /sdk-apps/{id}/messages/export.csv</c> · scope <c>broker.read</c><br/>همهٔ پوش‌های اپ را به‌صورت فایل CSV می‌دهد.</remarks>
+    /// <remarks><c>GET /sdk-apps/{id}/messages/export.csv</c> · scope <c>broker.read</c><br/>همه پوش‌های اپ را به‌صورت فایل CSV می‌دهد.</remarks>
     public async Task<JsonNode?> MessagesCsvAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/sdk-apps/{id}/messages/export.csv", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>تحلیل اپ</summary>
-    /// <remarks><c>GET /sdk-apps/{id}/analytics</c> · scope <c>broker.read</c><br/>شمار دستگاه فعال، ارسال، تحویل و باز شدن در بازهٔ روزهای اخیر.<br/>Args (anonymous object, dictionary or JsonObject; * = required): days</remarks>
+    /// <remarks><c>GET /sdk-apps/{id}/analytics</c> · scope <c>broker.read</c><br/>شمار دستگاه فعال، ارسال، تحویل و باز شدن در بازه روزهای اخیر.<br/>Args (anonymous object, dictionary or JsonObject; * = required): days</remarks>
     public async Task<JsonNode?> AnalyticsAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/sdk-apps/{id}/analytics", new[] { "days" }), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1361,7 +1361,7 @@ public sealed class VoipSipResource
         => (await _t.CallAsync(new Op("POST", "/voip/sip-accounts", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>تغییر داخلیِ حساب</summary>
-    /// <remarks><c>PATCH /voip/sip-accounts/{id}</c> · scope <c>sms.send</c><br/>شمارهٔ داخلی حساب را عوض یا پاک (`null`) می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): extension*</remarks>
+    /// <remarks><c>PATCH /voip/sip-accounts/{id}</c> · scope <c>sms.send</c><br/>شماره داخلی حساب را عوض یا پاک (`null`) می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): extension*</remarks>
     public async Task<JsonNode?> UpdateAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PATCH", "/voip/sip-accounts/{id}", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1371,7 +1371,7 @@ public sealed class VoipSipResource
         => (await _t.CallAsync(new Op("GET", "/voip/sip-accounts/{id}/config", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>دریافت اطلاعات ورود</summary>
-    /// <remarks><c>POST /voip/sip-accounts/{id}/credentials</c> · scope <c>sms.send</c><br/>اعتبارنامهٔ ورود حساب را نشان می‌دهد.</remarks>
+    /// <remarks><c>POST /voip/sip-accounts/{id}/credentials</c> · scope <c>sms.send</c><br/>اعتبارنامه ورود حساب را نشان می‌دهد.</remarks>
     public async Task<JsonNode?> CredentialsAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/sip-accounts/{id}/credentials", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1472,7 +1472,7 @@ public sealed class VoipCampaignResource
         => (await _t.CallAsync(new Op("GET", "/voip/campaigns/{id}/targets", new[] { "status", "before" }), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>نتایج کمپین</summary>
-    /// <remarks><c>GET /voip/campaigns/{id}/results</c> · scope <c>sms.read</c><br/>خلاصهٔ نتایج و توزیع پاسخ‌های نظرسنجی.</remarks>
+    /// <remarks><c>GET /voip/campaigns/{id}/results</c> · scope <c>sms.read</c><br/>خلاصه نتایج و توزیع پاسخ‌های نظرسنجی.</remarks>
     public async Task<JsonNode?> ResultsAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/campaigns/{id}/results", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1487,7 +1487,7 @@ public sealed class VoipCampaignResource
         => (await _t.CallAsync(new Op("POST", "/voip/campaigns/{id}/pause", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>لغو کمپین</summary>
-    /// <remarks><c>POST /voip/campaigns/{id}/cancel</c> · scope <c>sms.send</c><br/>کمپین را پایان می‌دهد و هزینهٔ باقی‌مانده را برمی‌گرداند.</remarks>
+    /// <remarks><c>POST /voip/campaigns/{id}/cancel</c> · scope <c>sms.send</c><br/>کمپین را پایان می‌دهد و هزینه باقی‌مانده را برمی‌گرداند.</remarks>
     public async Task<JsonNode?> CancelAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/campaigns/{id}/cancel", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1501,13 +1501,13 @@ public sealed class VoipCampaignResource
     public async Task<JsonNode?> ListVoiceConfirmAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voice-confirm", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>نتیجهٔ تأیید تلفنی</summary>
+    /// <summary>نتیجه تأیید تلفنی</summary>
     /// <remarks><c>GET /voice-confirm/{id}</c> · scope <c>sms.read</c><br/>وضعیت و پاسخ مخاطب.</remarks>
     public async Task<JsonNode?> GetVoiceConfirmAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voice-confirm/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>صداهای کد تأیید صوتی</summary>
-    /// <remarks><c>GET /voip/otp-voices</c> · scope <c>sms.read</c><br/>فهرست صداهای آمادهٔ OTP صوتی.</remarks>
+    /// <remarks><c>GET /voip/otp-voices</c> · scope <c>sms.read</c><br/>فهرست صداهای آماده OTP صوتی.</remarks>
     public async Task<JsonNode?> OtpVoicesAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/otp-voices", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -1552,7 +1552,7 @@ public sealed class VoipReportsResource
 
     internal VoipReportsResource(Transport t) => _t = t;
 
-    /// <summary>خلاصهٔ تماس‌ها</summary>
+    /// <summary>خلاصه تماس‌ها</summary>
     /// <remarks><c>GET /voip/reports/summary</c> · scope <c>sms.read</c><br/>شمار و مدت تماس‌ها در بازه.<br/>Args (anonymous object, dictionary or JsonObject; * = required): from*, to*</remarks>
     public async Task<JsonNode?> SummaryAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/reports/summary", new[] { "from", "to" }), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -1582,8 +1582,8 @@ public sealed class VoipReportsResource
     public async Task<JsonNode?> RemoveBlockAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("DELETE", "/voip/blocklist/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>تعرفهٔ VoIP حساب من</summary>
-    /// <remarks><c>GET /voip/pricing</c> · scope <c>sms.read</c><br/>طرح، قیمت ماهانهٔ سرور و وضعیت پرداخت VoIP شما.</remarks>
+    /// <summary>تعرفه VoIP حساب من</summary>
+    /// <remarks><c>GET /voip/pricing</c> · scope <c>sms.read</c><br/>طرح، قیمت ماهانه سرور و وضعیت پرداخت VoIP شما.</remarks>
     public async Task<JsonNode?> PricingMineAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/pricing", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 }
@@ -1596,7 +1596,7 @@ public sealed class VoipFlowResource
     internal VoipFlowResource(Transport t) => _t = t;
 
     /// <summary>بوم‌های مسیر تماس</summary>
-    /// <remarks><c>GET /voip/flows</c> · scope <c>sms.read</c><br/>بوم ذخیره‌شدهٔ هر شماره و وضعیت انتشارش.</remarks>
+    /// <remarks><c>GET /voip/flows</c> · scope <c>sms.read</c><br/>بوم ذخیره‌شده هر شماره و وضعیت انتشارش.</remarks>
     public async Task<JsonNode?> ListAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/flows", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1605,18 +1605,18 @@ public sealed class VoipFlowResource
     public async Task<JsonNode?> GetAsync(string numberId, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/flows/{numberId}", Array.Empty<string>()), new[] { numberId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ذخیرهٔ پیش‌نویس بوم</summary>
+    /// <summary>ذخیره پیش‌نویس بوم</summary>
     /// <remarks><c>PUT /voip/flows/{numberId}</c> · scope <c>sms.send</c><br/>نمودار را ذخیره می‌کند (منتشر نمی‌کند).<br/>Args (anonymous object, dictionary or JsonObject; * = required): graph*, name, recordConsent</remarks>
     public async Task<JsonNode?> SaveAsync(string numberId, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PUT", "/voip/flows/{numberId}", Array.Empty<string>()), new[] { numberId }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>حذف بوم</summary>
-    /// <remarks><c>DELETE /voip/flows/{numberId}</c> · scope <c>sms.send</c><br/>بوم و نسخهٔ منتشرشده را حذف می‌کند.</remarks>
+    /// <remarks><c>DELETE /voip/flows/{numberId}</c> · scope <c>sms.send</c><br/>بوم و نسخه منتشرشده را حذف می‌کند.</remarks>
     public async Task<JsonNode?> DeleteAsync(string numberId, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("DELETE", "/voip/flows/{numberId}", Array.Empty<string>()), new[] { numberId }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
     /// <summary>انتشار بوم</summary>
-    /// <remarks><c>POST /voip/flows/{numberId}/publish</c> · scope <c>sms.send</c><br/>نمودار را به مسیر زندهٔ شماره کامپایل می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): recordConsent</remarks>
+    /// <remarks><c>POST /voip/flows/{numberId}/publish</c> · scope <c>sms.send</c><br/>نمودار را به مسیر زنده شماره کامپایل می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): recordConsent</remarks>
     public async Task<JsonNode?> PublishAsync(string numberId, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/flows/{numberId}/publish", Array.Empty<string>()), new[] { numberId }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1711,22 +1711,22 @@ public sealed class VoipWorkspacesResource
     public async Task<JsonNode?> ListAsync(CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/workspaces", Array.Empty<string>()), Array.Empty<string>(), null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ساخت پروژهٔ VoIP</summary>
-    /// <remarks><c>POST /voip/workspaces</c> · scope <c>sms.send</c><br/>پروژهٔ تازه با یکی از چهار حالت می‌سازد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): name*, mode*</remarks>
+    /// <summary>ساخت پروژه VoIP</summary>
+    /// <remarks><c>POST /voip/workspaces</c> · scope <c>sms.send</c><br/>پروژه تازه با یکی از چهار حالت می‌سازد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): name*, mode*</remarks>
     public async Task<JsonNode?> CreateAsync(object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/workspaces", Array.Empty<string>()), Array.Empty<string>(), args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>جزئیات پروژهٔ VoIP</summary>
+    /// <summary>جزئیات پروژه VoIP</summary>
     /// <remarks><c>GET /voip/workspaces/{id}</c> · scope <c>sms.read</c><br/>شماره‌ها، ترانک‌ها، سرور و وضعیت آمادگی پروژه.</remarks>
     public async Task<JsonNode?> GetAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/workspaces/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>تغییر نام پروژهٔ VoIP</summary>
+    /// <summary>تغییر نام پروژه VoIP</summary>
     /// <remarks><c>PATCH /voip/workspaces/{id}</c> · scope <c>sms.send</c><br/>نام پروژه را عوض می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): name*</remarks>
     public async Task<JsonNode?> RenameAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PATCH", "/voip/workspaces/{id}", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>حذف پروژهٔ VoIP</summary>
+    /// <summary>حذف پروژه VoIP</summary>
     /// <remarks><c>DELETE /voip/workspaces/{id}</c> · scope <c>sms.send</c><br/>پروژه را حذف می‌کند (پاسخ ۲۰۴، بدون بدنه).</remarks>
     public async Task<JsonNode?> DeleteAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("DELETE", "/voip/workspaces/{id}", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
@@ -1741,13 +1741,13 @@ public sealed class VoipWorkspacesResource
     public async Task<JsonNode?> GetServerAsync(string id, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("GET", "/voip/workspaces/{id}/server", Array.Empty<string>()), new[] { id }, null, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ذخیرهٔ تنظیم سرور</summary>
+    /// <summary>ذخیره تنظیم سرور</summary>
     /// <remarks><c>PUT /voip/workspaces/{id}/server</c> · scope <c>sms.send</c><br/>دامنه، آدرس و پورت‌های SIP، آدرس‌های پشتیبان و سقف کانال سانترال را ذخیره می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): sipDomain, sipHost, sipBackupHosts, sipUdpPort, sipTcpPort, sipTlsPort, sipWsUrl, maxChannels</remarks>
     public async Task<JsonNode?> PutServerAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("PUT", "/voip/workspaces/{id}/server", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>اتصال شمارهٔ خریداری‌شده</summary>
-    /// <remarks><c>POST /voip/workspaces/{id}/numbers</c> · scope <c>sms.send</c><br/>شمارهٔ خریداری‌شده را به پروژه وصل می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): numberId*</remarks>
+    /// <summary>اتصال شماره خریداری‌شده</summary>
+    /// <remarks><c>POST /voip/workspaces/{id}/numbers</c> · scope <c>sms.send</c><br/>شماره خریداری‌شده را به پروژه وصل می‌کند.<br/>Args (anonymous object, dictionary or JsonObject; * = required): numberId*</remarks>
     public async Task<JsonNode?> AttachNumberAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/workspaces/{id}/numbers", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
@@ -1766,8 +1766,8 @@ public sealed class VoipWorkspacesResource
     public async Task<JsonNode?> CreateTrunkAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/workspaces/{id}/trunks", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 
-    /// <summary>ساخت ترانک روی شمارهٔ ما</summary>
-    /// <remarks><c>POST /voip/workspaces/{id}/trunks/platform</c> · scope <c>sms.send</c><br/>برای شمارهٔ خریداری‌شده، ترانک پلتفرم می‌سازد تا سانترال شما با آن تماس بگیرد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): numberId*, name, allowedIps, transport</remarks>
+    /// <summary>ساخت ترانک روی شماره ما</summary>
+    /// <remarks><c>POST /voip/workspaces/{id}/trunks/platform</c> · scope <c>sms.send</c><br/>برای شماره خریداری‌شده، ترانک پلتفرم می‌سازد تا سانترال شما با آن تماس بگیرد.<br/>Args (anonymous object, dictionary or JsonObject; * = required): numberId*, name, allowedIps, transport</remarks>
     public async Task<JsonNode?> TrunkPlatformAsync(string id, object? args = null, CancellationToken cancellationToken = default)
         => (await _t.CallAsync(new Op("POST", "/voip/workspaces/{id}/trunks/platform", Array.Empty<string>()), new[] { id }, args, Array.Empty<(string, FileUpload)>(), cancellationToken).ConfigureAwait(false)).ToNode();
 

@@ -14,9 +14,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `irnoti.Sms.GetMessageAsync("id")` | `GET /sms/messages/{id}` | `sms.read` | yes | جزئیات یک پیام |
 | `irnoti.Sms.ListLinesAsync()` | `GET /sms/lines` | `sms.read` | — | خطوط من |
 | `irnoti.Sms.ScheduledAsync()` | `GET /sms/scheduled` | `sms.read` | — | ارسال‌های زمان‌بندی‌شده و تدریجی |
-| `irnoti.Sms.CancelBatchAsync("id")` | `POST /sms/batches/{id}/cancel` | `sms.send` | — | لغو دستهٔ زمان‌بندی‌شده |
+| `irnoti.Sms.CancelBatchAsync("id")` | `POST /sms/batches/{id}/cancel` | `sms.send` | — | لغو دسته زمان‌بندی‌شده |
 | `irnoti.Sms.BatchPauseAsync("id")` | `POST /sms/batches/{id}/pause` | `sms.send` | — | توقف ارسال تدریجی |
-| `irnoti.Sms.BatchResumeAsync("id")` | `POST /sms/batches/{id}/resume` | `sms.send` | — | ادامهٔ ارسال تدریجی |
+| `irnoti.Sms.BatchResumeAsync("id")` | `POST /sms/batches/{id}/resume` | `sms.send` | — | ادامه ارسال تدریجی |
 | `irnoti.Sms.CheckAsync("id")` | `POST /sms/messages/{id}/check` | `sms.read` | — | استعلام فوری وضعیت تحویل |
 
 ## phonebook
@@ -34,7 +34,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `irnoti.Phonebook.AddGroupMembersAsync("id", new { … })` | `POST /phonebook/groups/{id}/members` | `phonebook.write` | — | افزودن مخاطب موجود به گروه |
 | `irnoti.Phonebook.RemoveGroupMemberAsync("id", "contactId")` | `DELETE /phonebook/groups/{id}/contacts/{contactId}` | `phonebook.write` | — | خروج یک مخاطب از گروه |
 | `irnoti.Phonebook.RemoveGroupMembersAsync("id", new { … })` | `POST /phonebook/groups/{id}/members/remove` | `phonebook.write` | — | خروج چند مخاطب از گروه |
-| `irnoti.Phonebook.ListContactsAsync(new { … })` | `GET /phonebook/contacts` | `phonebook.read` | — | همهٔ مخاطبان |
+| `irnoti.Phonebook.ListContactsAsync(new { … })` | `GET /phonebook/contacts` | `phonebook.read` | — | همه مخاطبان |
 | `irnoti.Phonebook.CreateContactAsync(new { … })` | `POST /phonebook/contacts` | `phonebook.write` | — | ساخت مخاطب |
 | `irnoti.Phonebook.DeleteContactsAsync(new { … })` | `POST /phonebook/contacts/delete` | `phonebook.write` | — | حذف گروهی مخاطبان |
 | `irnoti.Phonebook.UpdateContactAsync("id", new { … })` | `PATCH /phonebook/contacts/{id}` | `phonebook.write` | — | ویرایش مخاطب |
@@ -45,7 +45,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `irnoti.Broker.ListAsync()` | `GET /broker/bots` | `broker.read` | — | فهرست سرویس‌ها |
-| `irnoti.Broker.GetAsync("id")` | `GET /broker/bots/{id}` | `broker.read` | — | مشاهدهٔ یک ربات |
+| `irnoti.Broker.GetAsync("id")` | `GET /broker/bots/{id}` | `broker.read` | — | مشاهده یک ربات |
 | `irnoti.Broker.CreateAsync(new { … })` | `POST /broker/bots` | `broker.write` | — | ثبت سرویس |
 | `irnoti.Broker.RenameAsync("id", new { … })` | `PATCH /broker/bots/{id}` | `broker.write` | — | ویرایش نام |
 | `irnoti.Broker.ReplaceTokenAsync("id", new { … })` | `PUT /broker/bots/{id}/token` | `broker.write` | — | تعویض توکن |
@@ -89,10 +89,10 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `irnoti.Email.ReportAsync(new { … })` | `GET /email/report` | `email.read` | — | گزارش مصرف و کیفیت ارسال |
 | `irnoti.Email.OutboundCsvAsync(new { … })` | `GET /email/outbound.csv` | `email.read` | — | خروجی CSV ارسال‌ها |
 | `irnoti.Email.CountsAsync(new { … })` | `GET /email/counts` | `email.read` | — | تعداد خوانده‌نشده‌ها |
-| `irnoti.Email.ThreadAsync("threadId")` | `GET /email/threads/{threadId}` | `email.read` | — | رشتهٔ گفتگو |
+| `irnoti.Email.ThreadAsync("threadId")` | `GET /email/threads/{threadId}` | `email.read` | — | رشته گفتگو |
 | `irnoti.Email.CheckAsync(new { … })` | `POST /email/check` | `email.send` | — | اسپم‌سنج پیش از ارسال |
 | `irnoti.Email.CheckSenderAsync("id")` | `POST /email/messages/{id}/check-sender` | `email.read` | — | بررسی اصالت فرستنده |
-| `irnoti.Email.SaveDraftAsync(new { … })` | `POST /email/drafts` | `email.manage` | — | ذخیرهٔ پیش‌نویس |
+| `irnoti.Email.SaveDraftAsync(new { … })` | `POST /email/drafts` | `email.manage` | — | ذخیره پیش‌نویس |
 | `irnoti.Email.EmptyFolderAsync(new { … })` | `POST /email/messages/empty` | `email.manage` | — | خالی‌کردن سطل زباله یا هرزنامه |
 | `irnoti.Email.SyncAsync(new { … })` | `POST /email/sync` | `email.read` | — | همگام‌سازی فوری صندوق |
 | `irnoti.Email.ListMailboxesAsync()` | `GET /email/mailboxes` | `email.read` | — | فهرست صندوق‌ها |
@@ -141,7 +141,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `irnoti.Tts.SayGetAsync(new { … })` | `GET /tts/say` | `tts.say` | yes | تبدیل متن به گفتار (GET) |
 | `irnoti.Tts.SayPostAsync(new { … })` | `POST /tts/say` | `tts.say` | yes | تبدیل متن به گفتار (POST) |
-| `irnoti.Tts.InfoAsync()` | `GET /public/tts/info` | — | — | صداها، قالب‌ها و تعرفهٔ TTS |
+| `irnoti.Tts.InfoAsync()` | `GET /public/tts/info` | — | — | صداها، قالب‌ها و تعرفه TTS |
 
 ## ai
 
@@ -179,16 +179,16 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `irnoti.Verify.GetAsync("id")` | `GET /verify/sessions/{id}` | `verify.read` | — | وضعیت یک نشست |
 | `irnoti.Verify.CancelAsync("id")` | `POST /verify/sessions/{id}/cancel` | `verify.send` | — | لغو نشست |
 | `irnoti.Verify.StatsAsync()` | `GET /verify/stats` | `verify.read` | — | آمار تأیید |
-| `irnoti.Verify.PublicInfoAsync("token")` | `GET /verify/{token}` | — | — | اطلاعات صفحهٔ تأیید |
+| `irnoti.Verify.PublicInfoAsync("token")` | `GET /verify/{token}` | — | — | اطلاعات صفحه تأیید |
 | `irnoti.Verify.PublicConfirmAsync("token", new { … })` | `POST /verify/{token}/confirm` | — | — | تأیید نشست با کاربر |
-| `irnoti.Verify.PublicResendAsync("token")` | `POST /verify/{token}/resend` | — | — | ارسال دوبارهٔ کد |
+| `irnoti.Verify.PublicResendAsync("token")` | `POST /verify/{token}/resend` | — | — | ارسال دوباره کد |
 
 ## services
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `irnoti.Services.AvailabilityAsync()` | `GET /services/availability` | `sms.read` | — | سرویس‌های فعال |
-| `irnoti.Services.PricesAsync()` | `GET /services/prices` | `sms.read` | — | تعرفهٔ سرویس‌ها |
+| `irnoti.Services.PricesAsync()` | `GET /services/prices` | `sms.read` | — | تعرفه سرویس‌ها |
 | `irnoti.Services.IntlRatesAsync()` | `GET /services/international/rates` | `sms.read` | — | نرخ پیامک بین‌المللی |
 | `irnoti.Services.VoicefilesAsync()` | `GET /services/voicefile/files` | `sms.read` | — | پیام‌های صوتی آماده |
 | `irnoti.Services.SmartAppsAsync()` | `GET /services/smart/apps` | `sms.read` | — | اپ‌های اعلان برای ارسال هوشمند |
@@ -205,9 +205,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
-| `irnoti.Voip.PriceAsync()` | `GET /voip/price` | `sms.read` | — | تعرفهٔ تماس |
+| `irnoti.Voip.PriceAsync()` | `GET /voip/price` | `sms.read` | — | تعرفه تماس |
 | `irnoti.Voip.CallAsync(new { … })` | `POST /voip/calls` | `sms.send` | — | برقراری تماس (Click-to-Call) |
-| `irnoti.Voip.CallsAsync(new { … })` | `GET /voip/calls` | `sms.read` | — | تاریخچهٔ تماس‌ها |
+| `irnoti.Voip.CallsAsync(new { … })` | `GET /voip/calls` | `sms.read` | — | تاریخچه تماس‌ها |
 | `irnoti.Voip.OtpAsync()` | `POST /voip/otp` | `sms.send` | — | کد تأیید صوتی |
 | `irnoti.Voip.LiveAsync()` | `GET /voip/live` | `sms.read` | — | تماس‌های زنده |
 
@@ -217,7 +217,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `irnoti.LinkTracker.SendAsync(new { … })` | `POST /link-tracker/send` | `sms.send` | — | ارسال با لینک کوتاه ردیابی‌شده |
 | `irnoti.LinkTracker.HoldoutsAsync()` | `GET /link-tracker/holdouts` | `sms.read` | — | آزمون‌های در انتظار تصمیم |
-| `irnoti.LinkTracker.HoldoutNowAsync("id")` | `POST /link-tracker/holdouts/{id}/send-now` | `sms.send` | — | تعیین فوری برندهٔ آزمون |
+| `irnoti.LinkTracker.HoldoutNowAsync("id")` | `POST /link-tracker/holdouts/{id}/send-now` | `sms.send` | — | تعیین فوری برنده آزمون |
 | `irnoti.LinkTracker.CampaignsAsync()` | `GET /link-tracker/campaigns` | `sms.read` | — | کمپین‌های لینک‌دار |
 | `irnoti.LinkTracker.CampaignAsync("batchId")` | `GET /link-tracker/campaigns/{batchId}` | `sms.read` | — | گزارش کمپین لینک‌دار |
 
@@ -227,7 +227,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `irnoti.NumberBanks.ListAsync()` | `GET /number-banks` | `sms.read` | — | فهرست بانک‌های شماره |
 | `irnoti.NumberBanks.FacetsAsync("id")` | `GET /number-banks/{id}/facets` | `sms.read` | — | فیلترهای بانک |
-| `irnoti.NumberBanks.QuoteAsync(new { … })` | `POST /number-banks/quote` | `sms.read` | — | برآورد هزینهٔ ارسال از بانک |
+| `irnoti.NumberBanks.QuoteAsync(new { … })` | `POST /number-banks/quote` | `sms.read` | — | برآورد هزینه ارسال از بانک |
 | `irnoti.NumberBanks.SendAsync(new { … })` | `POST /number-banks/send` | `sms.send` | — | ارسال به شماره‌های بانک |
 
 ## projectSms
@@ -236,9 +236,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `irnoti.ProjectSms.SendAsync(new { … })` | `POST /project-sms/send` | `project.sms.send` | — | ارسال پیامک پروژه |
 | `irnoti.ProjectSms.PatternAsync(new { … })` | `POST /project-sms/pattern` | `project.sms.send` | — | ارسال پترن پروژه |
-| `irnoti.ProjectSms.QuoteAsync(new { … })` | `POST /project-sms/quote` | `project.sms.read` | — | برآورد هزینهٔ پیامک پروژه |
+| `irnoti.ProjectSms.QuoteAsync(new { … })` | `POST /project-sms/quote` | `project.sms.read` | — | برآورد هزینه پیامک پروژه |
 | `irnoti.ProjectSms.MessagesAsync(new { … })` | `GET /project-sms/messages` | `project.sms.read` | — | پیام‌های پروژه |
-| `irnoti.ProjectSms.UsageAsync(new { … })` | `GET /project-sms/usage` | `project.sms.read` | — | مصرف بستهٔ پروژه |
+| `irnoti.ProjectSms.UsageAsync(new { … })` | `GET /project-sms/usage` | `project.sms.read` | — | مصرف بسته پروژه |
 
 ## bots
 
@@ -264,7 +264,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `irnoti.Push.GetAppAsync("id")` | `GET /sdk-apps/{id}` | `broker.read` | — | جزئیات اپ پوش |
 | `irnoti.Push.CreateAppAsync(new { … })` | `POST /sdk-apps` | `broker.write` | — | ساخت اپ پوش |
 | `irnoti.Push.UpdateAppAsync("id", new { … })` | `PATCH /sdk-apps/{id}` | `broker.write` | — | ویرایش اپ پوش |
-| `irnoti.Push.AppCredentialAsync("id", new { … })` | `PUT /sdk-apps/{id}/credential` | `broker.write` | — | جایگزینی اعتبارنامهٔ Firebase |
+| `irnoti.Push.AppCredentialAsync("id", new { … })` | `PUT /sdk-apps/{id}/credential` | `broker.write` | — | جایگزینی اعتبارنامه Firebase |
 | `irnoti.Push.RotateAppAsync("id")` | `POST /sdk-apps/{id}/rotate-key` | `broker.write` | — | چرخش کلید عمومی |
 | `irnoti.Push.MoveAppAsync("id", new { … })` | `POST /sdk-apps/{id}/move` | `broker.write` | — | انتقال اپ به پروژه |
 | `irnoti.Push.DeleteAppAsync("id")` | `DELETE /sdk-apps/{id}` | `broker.write` | — | حذف اپ پوش |
@@ -368,7 +368,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `irnoti.VoipCampaign.CancelAsync("id")` | `POST /voip/campaigns/{id}/cancel` | `sms.send` | — | لغو کمپین |
 | `irnoti.VoipCampaign.CreateVoiceConfirmAsync(new { … })` | `POST /voice-confirm` | `sms.send` | — | تأیید تلفنی |
 | `irnoti.VoipCampaign.ListVoiceConfirmAsync()` | `GET /voice-confirm` | `sms.read` | — | فهرست تأییدهای تلفنی |
-| `irnoti.VoipCampaign.GetVoiceConfirmAsync("id")` | `GET /voice-confirm/{id}` | `sms.read` | — | نتیجهٔ تأیید تلفنی |
+| `irnoti.VoipCampaign.GetVoiceConfirmAsync("id")` | `GET /voice-confirm/{id}` | `sms.read` | — | نتیجه تأیید تلفنی |
 | `irnoti.VoipCampaign.OtpVoicesAsync()` | `GET /voip/otp-voices` | `sms.read` | — | صداهای کد تأیید صوتی |
 
 ## voipRecords
@@ -385,13 +385,13 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
-| `irnoti.VoipReports.SummaryAsync(new { … })` | `GET /voip/reports/summary` | `sms.read` | — | خلاصهٔ تماس‌ها |
+| `irnoti.VoipReports.SummaryAsync(new { … })` | `GET /voip/reports/summary` | `sms.read` | — | خلاصه تماس‌ها |
 | `irnoti.VoipReports.CallsAsync(new { … })` | `GET /voip/reports/calls` | `sms.read` | — | گزارش تماس‌ها |
 | `irnoti.VoipReports.CsvAsync(new { … })` | `GET /voip/reports/calls.csv` | `sms.read` | — | خروجی CSV تماس‌ها |
 | `irnoti.VoipReports.ListBlockAsync()` | `GET /voip/blocklist` | `sms.read` | — | فهرست مسدودی |
 | `irnoti.VoipReports.AddBlockAsync(new { … })` | `POST /voip/blocklist` | `sms.send` | — | مسدود کردن شماره |
 | `irnoti.VoipReports.RemoveBlockAsync("id")` | `DELETE /voip/blocklist/{id}` | `sms.send` | — | رفع مسدودی |
-| `irnoti.VoipReports.PricingMineAsync()` | `GET /voip/pricing` | `sms.read` | — | تعرفهٔ VoIP حساب من |
+| `irnoti.VoipReports.PricingMineAsync()` | `GET /voip/pricing` | `sms.read` | — | تعرفه VoIP حساب من |
 
 ## voipFlow
 
@@ -399,7 +399,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `irnoti.VoipFlow.ListAsync()` | `GET /voip/flows` | `sms.read` | — | بوم‌های مسیر تماس |
 | `irnoti.VoipFlow.GetAsync("numberId")` | `GET /voip/flows/{numberId}` | `sms.read` | — | بوم یک شماره |
-| `irnoti.VoipFlow.SaveAsync("numberId", new { … })` | `PUT /voip/flows/{numberId}` | `sms.send` | — | ذخیرهٔ پیش‌نویس بوم |
+| `irnoti.VoipFlow.SaveAsync("numberId", new { … })` | `PUT /voip/flows/{numberId}` | `sms.send` | — | ذخیره پیش‌نویس بوم |
 | `irnoti.VoipFlow.DeleteAsync("numberId")` | `DELETE /voip/flows/{numberId}` | `sms.send` | — | حذف بوم |
 | `irnoti.VoipFlow.PublishAsync("numberId", new { … })` | `POST /voip/flows/{numberId}/publish` | `sms.send` | — | انتشار بوم |
 | `irnoti.VoipFlow.UnpublishAsync("numberId")` | `POST /voip/flows/{numberId}/unpublish` | `sms.send` | — | لغو انتشار |
@@ -427,18 +427,18 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `irnoti.VoipWorkspaces.ListAsync()` | `GET /voip/workspaces` | `sms.read` | — | فهرست پروژه‌های VoIP |
-| `irnoti.VoipWorkspaces.CreateAsync(new { … })` | `POST /voip/workspaces` | `sms.send` | — | ساخت پروژهٔ VoIP |
-| `irnoti.VoipWorkspaces.GetAsync("id")` | `GET /voip/workspaces/{id}` | `sms.read` | — | جزئیات پروژهٔ VoIP |
-| `irnoti.VoipWorkspaces.RenameAsync("id", new { … })` | `PATCH /voip/workspaces/{id}` | `sms.send` | — | تغییر نام پروژهٔ VoIP |
-| `irnoti.VoipWorkspaces.DeleteAsync("id")` | `DELETE /voip/workspaces/{id}` | `sms.send` | — | حذف پروژهٔ VoIP |
+| `irnoti.VoipWorkspaces.CreateAsync(new { … })` | `POST /voip/workspaces` | `sms.send` | — | ساخت پروژه VoIP |
+| `irnoti.VoipWorkspaces.GetAsync("id")` | `GET /voip/workspaces/{id}` | `sms.read` | — | جزئیات پروژه VoIP |
+| `irnoti.VoipWorkspaces.RenameAsync("id", new { … })` | `PATCH /voip/workspaces/{id}` | `sms.send` | — | تغییر نام پروژه VoIP |
+| `irnoti.VoipWorkspaces.DeleteAsync("id")` | `DELETE /voip/workspaces/{id}` | `sms.send` | — | حذف پروژه VoIP |
 | `irnoti.VoipWorkspaces.RotateAgentAsync("id")` | `POST /voip/workspaces/{id}/agent/rotate` | `sms.send` | — | چرخش توکن عامل سانترال |
 | `irnoti.VoipWorkspaces.GetServerAsync("id")` | `GET /voip/workspaces/{id}/server` | `sms.read` | — | خواندن تنظیم سرور |
-| `irnoti.VoipWorkspaces.PutServerAsync("id", new { … })` | `PUT /voip/workspaces/{id}/server` | `sms.send` | — | ذخیرهٔ تنظیم سرور |
-| `irnoti.VoipWorkspaces.AttachNumberAsync("id", new { … })` | `POST /voip/workspaces/{id}/numbers` | `sms.send` | — | اتصال شمارهٔ خریداری‌شده |
+| `irnoti.VoipWorkspaces.PutServerAsync("id", new { … })` | `PUT /voip/workspaces/{id}/server` | `sms.send` | — | ذخیره تنظیم سرور |
+| `irnoti.VoipWorkspaces.AttachNumberAsync("id", new { … })` | `POST /voip/workspaces/{id}/numbers` | `sms.send` | — | اتصال شماره خریداری‌شده |
 | `irnoti.VoipWorkspaces.DetachNumberAsync("id", "numberId")` | `DELETE /voip/workspaces/{id}/numbers/{numberId}` | `sms.send` | — | جدا کردن شماره از پروژه |
 | `irnoti.VoipWorkspaces.RegisterOwnNumbersAsync("id", new { … })` | `POST /voip/workspaces/{id}/own-numbers` | `sms.send` | — | ثبت شماره‌های خودتان |
 | `irnoti.VoipWorkspaces.CreateTrunkAsync("id", new { … })` | `POST /voip/workspaces/{id}/trunks` | `sms.send` | — | ساخت ترانک سفارشی |
-| `irnoti.VoipWorkspaces.TrunkPlatformAsync("id", new { … })` | `POST /voip/workspaces/{id}/trunks/platform` | `sms.send` | — | ساخت ترانک روی شمارهٔ ما |
+| `irnoti.VoipWorkspaces.TrunkPlatformAsync("id", new { … })` | `POST /voip/workspaces/{id}/trunks/platform` | `sms.send` | — | ساخت ترانک روی شماره ما |
 | `irnoti.VoipWorkspaces.UpdateTrunkAsync("id", "trunkId", new { … })` | `PUT /voip/workspaces/{id}/trunks/{trunkId}` | `sms.send` | — | ویرایش ترانک |
 | `irnoti.VoipWorkspaces.LoginTrunkAsync("id", "trunkId")` | `POST /voip/workspaces/{id}/trunks/{trunkId}/login` | `sms.send` | — | ورود ترانک |
 | `irnoti.VoipWorkspaces.SyncTrunkAsync("id", "trunkId")` | `POST /voip/workspaces/{id}/trunks/{trunkId}/sync` | `sms.send` | — | همگام‌سازی ترانک |
