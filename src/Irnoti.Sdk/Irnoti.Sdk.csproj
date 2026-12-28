@@ -9,7 +9,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
     <PackageId>Irnoti.Sdk</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.2.0</Version>
     <Authors>irnoti</Authors>
     <Company>irnoti</Company>
     <Description>Official .NET SDK for the irnoti platform API (all services): SMS, OTP, email, push, voice/VoIP, AI, phonebook and more.</Description>
